@@ -276,9 +276,31 @@
 
     // keyはアルファベットのみ入力可能に制限
     const keyInput = document.getElementById('key');
-    keyInput.addEventListener('input', () => {
-      keyInput.value = keyInput.value.replace(/[^A-Za-z]/g, '').toUpperCase();
+    let isComposing = false;
+
+    keyInput.addEventListener('compositionstart', () => {
+      isComposing = true;
     });
+
+    keyInput.addEventListener('compositionend', () => {
+      isComposing = false;
+      convertInput();
+    });
+
+    keyInput.addEventListener('input', () => {
+      if (!isComposing) {
+        convertInput();
+      }
+    });
+
+    function convertInput() {
+      // 全角アルファベットを半角に変換
+      let value = keyInput.value.replace(/[Ａ-Ｚａ-ｚ]/g, (s) => {
+        return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+      });
+      // アルファベット以外を除去して大文字に
+      keyInput.value = value.replace(/[^A-Za-z]/g, '').toUpperCase();
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
