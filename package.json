@@ -1,0 +1,16 @@
+{
+  "name": "nazo-game",
+  "version": "1.0.0",
+  "description": "忘年会用謎解きゲーム",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.2.2",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}
