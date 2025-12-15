@@ -29,6 +29,15 @@
       max-width: 400px;
       width: 100%;
       text-align: center;
+      overflow: hidden;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 25px 20px;
+        margin: 10px;
+        border-radius: 15px;
+      }
     }
 
     h1 {
@@ -72,11 +81,32 @@
 
     input {
       flex: 1;
+      min-width: 0;
       padding: 12px 15px;
       border: 2px solid #e0e0e0;
       border-radius: 10px;
       font-size: 16px;
       transition: border-color 0.3s;
+    }
+
+    @media (max-width: 480px) {
+      .form-group {
+        gap: 10px;
+      }
+
+      label, .key-label {
+        min-width: 50px;
+      }
+
+      .key-icon {
+        width: 30px;
+        height: 30px;
+      }
+
+      input {
+        padding: 10px 12px;
+        font-size: 16px;
+      }
     }
 
     input:focus {
